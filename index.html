@@ -1,0 +1,1342 @@
+<!DOCTYPE html>
+<html lang="ca" data-theme="light">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Codi Font — L'art de parlar amb les màquines</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300..700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+/* ===== TOKENS ===== */
+:root, [data-theme="light"] {
+  --color-bg: #f4f6fb;
+  --color-surface: #ffffff;
+  --color-surface-2: #f8f9fc;
+  --color-surface-offset: #eef1f8;
+  --color-divider: #dde2ef;
+  --color-border: #c8d0e4;
+  --color-text: #1a2035;
+  --color-text-muted: #5a6480;
+  --color-text-faint: #9aa3be;
+  --color-primary: #2563eb;
+  --color-primary-hover: #1d4ed8;
+  --color-primary-highlight: #dbeafe;
+  --color-accent: #7c3aed;
+  --color-accent-highlight: #ede9fe;
+  --color-success: #059669;
+  --color-success-highlight: #d1fae5;
+  --color-warning: #d97706;
+  --color-warning-highlight: #fef3c7;
+  --color-logo: #2563eb;
+  --shadow-sm: 0 1px 3px rgba(26,32,53,0.07);
+  --shadow-md: 0 4px 16px rgba(26,32,53,0.09);
+  --shadow-lg: 0 12px 40px rgba(26,32,53,0.12);
+  --radius-sm: 6px; --radius-md: 10px; --radius-lg: 16px; --radius-xl: 22px;
+  --font-body: 'Space Grotesk', system-ui, sans-serif;
+  --font-mono: 'JetBrains Mono', 'Courier New', monospace;
+  --text-xs: clamp(0.75rem, 0.7rem + 0.25vw, 0.875rem);
+  --text-sm: clamp(0.875rem, 0.8rem + 0.35vw, 1rem);
+  --text-base: clamp(1rem, 0.95rem + 0.25vw, 1.125rem);
+  --text-lg: clamp(1.125rem, 1rem + 0.75vw, 1.5rem);
+  --text-xl: clamp(1.5rem, 1.2rem + 1.25vw, 2.25rem);
+  --text-2xl: clamp(2rem, 1.2rem + 2.5vw, 3.5rem);
+  --space-1: 0.25rem; --space-2: 0.5rem; --space-3: 0.75rem; --space-4: 1rem;
+  --space-5: 1.25rem; --space-6: 1.5rem; --space-8: 2rem; --space-10: 2.5rem;
+  --space-12: 3rem; --space-16: 4rem; --space-20: 5rem;
+  --content-default: 960px; --content-narrow: 680px;
+  --transition: 180ms cubic-bezier(0.16,1,0.3,1);
+}
+[data-theme="dark"] {
+  --color-bg: #0f1117; --color-surface: #171923; --color-surface-2: #1e2130;
+  --color-surface-offset: #242838; --color-divider: #2a3048; --color-border: #363d56;
+  --color-text: #e2e8f8; --color-text-muted: #8b96b8; --color-text-faint: #505a78;
+  --color-primary: #60a5fa; --color-primary-hover: #93c5fd; --color-primary-highlight: #1e3a5f;
+  --color-accent: #a78bfa; --color-accent-highlight: #2d1f5e;
+  --color-success: #34d399; --color-success-highlight: #064e3b;
+  --color-warning: #fbbf24; --color-warning-highlight: #451a03;
+  --color-logo: #60a5fa;
+  --shadow-sm: 0 1px 3px rgba(0,0,0,0.3); --shadow-md: 0 4px 16px rgba(0,0,0,0.4);
+  --shadow-lg: 0 12px 40px rgba(0,0,0,0.5);
+}
+@media (prefers-color-scheme: dark) { :root:not([data-theme]) {
+  --color-bg: #0f1117; --color-surface: #171923; --color-surface-2: #1e2130;
+  --color-surface-offset: #242838; --color-divider: #2a3048; --color-border: #363d56;
+  --color-text: #e2e8f8; --color-text-muted: #8b96b8; --color-text-faint: #505a78;
+  --color-primary: #60a5fa; --color-primary-hover: #93c5fd; --color-primary-highlight: #1e3a5f;
+  --color-accent: #a78bfa; --color-accent-highlight: #2d1f5e;
+  --color-success: #34d399; --color-success-highlight: #064e3b;
+  --color-warning: #fbbf24; --color-warning-highlight: #451a03;
+  --color-logo: #60a5fa;
+  --shadow-sm: 0 1px 3px rgba(0,0,0,0.3); --shadow-md: 0 4px 16px rgba(0,0,0,0.4); --shadow-lg: 0 12px 40px rgba(0,0,0,0.5);
+}}
+
+/* ===== BASE ===== */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; scroll-padding-top: 80px; -webkit-font-smoothing: antialiased; }
+body { font-family: var(--font-body); font-size: var(--text-base); color: var(--color-text); background: var(--color-bg); min-height: 100dvh; line-height: 1.65; }
+img { display: block; max-width: 100%; height: auto; }
+button { cursor: pointer; border: none; background: none; font: inherit; color: inherit; }
+a, button { transition: color var(--transition), background var(--transition), box-shadow var(--transition), opacity var(--transition); }
+h1,h2,h3,h4 { text-wrap: balance; line-height: 1.2; }
+p, li { text-wrap: pretty; }
+::selection { background: color-mix(in oklch, var(--color-primary) 20%, transparent); }
+:focus-visible { outline: 2px solid var(--color-primary); outline-offset: 3px; border-radius: var(--radius-sm); }
+
+/* ===== HEADER / NAV ===== */
+.site-header {
+  position: sticky; top: 0; z-index: 100;
+  background: color-mix(in oklch, var(--color-surface) 92%, transparent);
+  backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px);
+  border-bottom: 1px solid var(--color-divider);
+  padding: var(--space-3) var(--space-6);
+  display: flex; align-items: center; justify-content: space-between; gap: var(--space-4);
+}
+.logo { display: flex; align-items: center; gap: var(--space-3); text-decoration: none; color: inherit; }
+.logo svg { flex-shrink: 0; }
+.logo-text { font-size: var(--text-base); font-weight: 700; line-height: 1.1; }
+.logo-sub { font-size: var(--text-xs); color: var(--color-text-muted); font-weight: 400; }
+.nav-pills { display: flex; gap: var(--space-1); flex-wrap: wrap; }
+.nav-pill {
+  font-size: var(--text-xs); font-weight: 600; padding: var(--space-2) var(--space-3);
+  border-radius: var(--radius-md); text-decoration: none; color: var(--color-text-muted);
+  background: transparent; border: 1px solid transparent;
+}
+.nav-pill:hover { color: var(--color-primary); background: var(--color-primary-highlight); border-color: var(--color-border); }
+.header-actions { display: flex; gap: var(--space-2); align-items: center; }
+.theme-toggle {
+  width: 36px; height: 36px; border-radius: var(--radius-md);
+  display: flex; align-items: center; justify-content: center;
+  color: var(--color-text-muted); border: 1px solid var(--color-border);
+  background: var(--color-surface);
+}
+.theme-toggle:hover { color: var(--color-primary); border-color: var(--color-primary); }
+.badge-eso {
+  font-size: var(--text-xs); font-weight: 700; padding: var(--space-1) var(--space-3);
+  border-radius: 9999px; background: var(--color-primary-highlight); color: var(--color-primary);
+  white-space: nowrap;
+}
+
+/* ===== HERO ===== */
+.hero {
+  max-width: var(--content-default); margin-inline: auto;
+  padding: var(--space-16) var(--space-6) var(--space-12);
+  display: grid; grid-template-columns: 1fr auto; align-items: center; gap: var(--space-8);
+}
+.hero-eyebrow {
+  display: inline-flex; align-items: center; gap: var(--space-2);
+  font-size: var(--text-xs); font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase;
+  color: var(--color-primary); margin-bottom: var(--space-4);
+}
+.hero-title { font-size: var(--text-2xl); font-weight: 700; margin-bottom: var(--space-4); }
+.hero-title em { font-style: normal; color: var(--color-primary); }
+.hero-desc { font-size: var(--text-lg); color: var(--color-text-muted); max-width: 52ch; margin-bottom: var(--space-6); }
+.hero-meta { display: flex; gap: var(--space-3); flex-wrap: wrap; }
+.meta-chip {
+  display: flex; align-items: center; gap: var(--space-2);
+  font-size: var(--text-sm); font-weight: 500; padding: var(--space-2) var(--space-4);
+  border-radius: var(--radius-lg); background: var(--color-surface-offset); border: 1px solid var(--color-border);
+}
+.hero-visual { display: flex; flex-direction: column; gap: var(--space-3); align-items: flex-end; }
+.session-counter {
+  background: var(--color-surface); border: 1px solid var(--color-border); border-radius: var(--radius-xl);
+  padding: var(--space-6) var(--space-8); text-align: center; box-shadow: var(--shadow-md);
+}
+.session-counter .num { font-size: clamp(3rem,8vw,5rem); font-weight: 700; color: var(--color-primary); line-height: 1; }
+.session-counter .lbl { font-size: var(--text-sm); color: var(--color-text-muted); font-weight: 500; margin-top: var(--space-1); }
+
+/* ===== SESSION INDEX ===== */
+.sessions-index {
+  max-width: var(--content-default); margin-inline: auto;
+  padding: 0 var(--space-6) var(--space-12);
+  display: grid; grid-template-columns: repeat(auto-fill, minmax(min(260px,100%), 1fr)); gap: var(--space-4);
+}
+.index-card {
+  background: var(--color-surface); border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg); padding: var(--space-5); box-shadow: var(--shadow-sm);
+  text-decoration: none; color: inherit; display: flex; flex-direction: column; gap: var(--space-2);
+}
+.index-card:hover { box-shadow: var(--shadow-md); border-color: var(--color-primary); transform: translateY(-2px); }
+.index-card .sessions-tag { font-size: var(--text-xs); font-weight: 700; color: var(--color-primary); text-transform: uppercase; letter-spacing: 0.08em; }
+.index-card .title { font-size: var(--text-base); font-weight: 700; line-height: 1.3; }
+.index-card .desc { font-size: var(--text-sm); color: var(--color-text-muted); }
+.index-card .lang-badge {
+  margin-top: auto; align-self: flex-start;
+  font-size: var(--text-xs); font-weight: 700; padding: 2px var(--space-3);
+  border-radius: 9999px;
+}
+.lang-logo { background: var(--color-warning-highlight); color: var(--color-warning); }
+.lang-python { background: var(--color-accent-highlight); color: var(--color-accent); }
+
+/* ===== SECTION DIVIDER ===== */
+.section-divider {
+  max-width: var(--content-default); margin-inline: auto;
+  padding: var(--space-6) var(--space-6) var(--space-4);
+  border-top: 1px solid var(--color-divider); margin-top: var(--space-4);
+}
+.section-divider h2 { font-size: var(--text-xl); font-weight: 700; }
+.section-divider p { color: var(--color-text-muted); font-size: var(--text-base); margin-top: var(--space-2); }
+
+/* ===== SESSION CARDS ===== */
+.sessions-list {
+  max-width: var(--content-default); margin-inline: auto;
+  padding: 0 var(--space-6); display: flex; flex-direction: column; gap: var(--space-8);
+  margin-bottom: var(--space-20);
+}
+.session-card {
+  background: var(--color-surface); border: 1px solid var(--color-border);
+  border-radius: var(--radius-xl); overflow: hidden; box-shadow: var(--shadow-sm);
+}
+.session-header {
+  padding: var(--space-6) var(--space-8);
+  display: flex; align-items: flex-start; gap: var(--space-5); flex-wrap: wrap;
+  border-bottom: 1px solid var(--color-divider);
+}
+.session-num {
+  width: 52px; height: 52px; border-radius: var(--radius-lg); flex-shrink: 0;
+  display: flex; align-items: center; justify-content: center;
+  font-size: var(--text-lg); font-weight: 800; background: var(--color-primary-highlight); color: var(--color-primary);
+}
+.session-num.accent { background: var(--color-accent-highlight); color: var(--color-accent); }
+.session-info { flex: 1; min-width: 220px; }
+.session-label { font-size: var(--text-xs); font-weight: 700; text-transform: uppercase; letter-spacing: 0.1em; color: var(--color-text-muted); margin-bottom: var(--space-1); }
+.session-title { font-size: var(--text-lg); font-weight: 700; }
+.session-objective {
+  display: flex; align-items: flex-start; gap: var(--space-2);
+  margin-top: var(--space-3); padding: var(--space-3) var(--space-4);
+  background: var(--color-success-highlight); border-radius: var(--radius-md);
+  font-size: var(--text-sm); color: var(--color-success); font-weight: 500;
+  max-width: 60ch;
+}
+.session-body { padding: var(--space-6) var(--space-8); display: flex; flex-direction: column; gap: var(--space-6); }
+
+/* ===== STEPS ===== */
+.step {
+  display: grid; grid-template-columns: 36px 1fr; gap: var(--space-4); align-items: start;
+}
+.step-num {
+  width: 36px; height: 36px; border-radius: 50%; flex-shrink: 0;
+  display: flex; align-items: center; justify-content: center;
+  font-size: var(--text-sm); font-weight: 700; background: var(--color-primary-highlight); color: var(--color-primary);
+  border: 2px solid var(--color-primary);
+}
+.step-num.accent { background: var(--color-accent-highlight); color: var(--color-accent); border-color: var(--color-accent); }
+.step-content { }
+.step-title { font-size: var(--text-base); font-weight: 700; margin-bottom: var(--space-2); }
+.step-desc { font-size: var(--text-sm); color: var(--color-text-muted); margin-bottom: var(--space-3); }
+.step-desc p + p { margin-top: var(--space-2); }
+
+/* ===== CODE BLOCK ===== */
+.code-block {
+  background: #1a1f2e; color: #e2e8f8; border-radius: var(--radius-md);
+  padding: var(--space-4) var(--space-5); overflow-x: auto; margin: var(--space-2) 0;
+  font-family: var(--font-mono); font-size: var(--text-sm); line-height: 1.7;
+  border: 1px solid #2d3452; box-shadow: var(--shadow-sm);
+}
+.code-block .c-kw { color: #c792ea; }
+.code-block .c-fn { color: #82aaff; }
+.code-block .c-str { color: #c3e88d; }
+.code-block .c-num { color: #f78c6c; }
+.code-block .c-cmt { color: #546e7a; font-style: italic; }
+.code-block .c-logo { color: #ffcb6b; font-weight: 600; }
+.code-block .c-op { color: #89ddff; }
+
+/* ===== COMMANDS GRID ===== */
+.commands-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(200px,100%),1fr)); gap: var(--space-3); margin: var(--space-3) 0; }
+.command-item {
+  background: var(--color-surface-offset); border-radius: var(--radius-md);
+  padding: var(--space-3) var(--space-4); border: 1px solid var(--color-border);
+}
+.command-item code { font-family: var(--font-mono); font-size: var(--text-sm); font-weight: 600; color: var(--color-primary); display: block; margin-bottom: var(--space-1); }
+.command-item .cmd-desc { font-size: var(--text-xs); color: var(--color-text-muted); }
+
+/* ===== TIP BOX ===== */
+.tip-box {
+  display: flex; gap: var(--space-3); align-items: flex-start;
+  background: var(--color-warning-highlight); border-radius: var(--radius-md);
+  padding: var(--space-4); border-left: 3px solid var(--color-warning);
+  font-size: var(--text-sm); color: var(--color-text);
+}
+.tip-icon { font-size: 1.25rem; flex-shrink: 0; }
+.debug-box {
+  display: flex; gap: var(--space-3); align-items: flex-start;
+  background: color-mix(in oklch, #ef4444 8%, var(--color-surface));
+  border-radius: var(--radius-md); padding: var(--space-4);
+  border-left: 3px solid #ef4444;
+  font-size: var(--text-sm); color: var(--color-text);
+}
+
+/* ===== CHALLENGE BOX ===== */
+.challenge-box {
+  background: var(--color-accent-highlight); border-radius: var(--radius-lg);
+  padding: var(--space-5) var(--space-6); border: 1px solid color-mix(in oklch, var(--color-accent) 30%, transparent);
+}
+.challenge-title { font-size: var(--text-base); font-weight: 700; color: var(--color-accent); margin-bottom: var(--space-2); display: flex; align-items: center; gap: var(--space-2); }
+.challenge-desc { font-size: var(--text-sm); color: var(--color-text-muted); }
+
+/* ===== REPTE FINAL CARDS ===== */
+.repte-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(240px,100%),1fr)); gap: var(--space-4); margin-top: var(--space-4); }
+.repte-card {
+  background: var(--color-surface-2); border: 1px solid var(--color-border); border-radius: var(--radius-lg);
+  padding: var(--space-5); display: flex; flex-direction: column; gap: var(--space-2);
+}
+.repte-card .repte-letter {
+  width: 36px; height: 36px; border-radius: var(--radius-md);
+  background: var(--color-primary-highlight); color: var(--color-primary); font-weight: 800;
+  font-size: var(--text-base); display: flex; align-items: center; justify-content: center;
+}
+.repte-card .repte-title { font-size: var(--text-base); font-weight: 700; }
+.repte-card ul { padding-left: var(--space-4); font-size: var(--text-sm); color: var(--color-text-muted); display: flex; flex-direction: column; gap: var(--space-1); }
+
+/* ===== AVALUACIÓ ===== */
+.aval-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(260px,100%),1fr)); gap: var(--space-4); margin-top: var(--space-4); }
+.aval-card {
+  background: var(--color-surface-2); border: 1px solid var(--color-border); border-radius: var(--radius-lg);
+  padding: var(--space-5); display: flex; flex-direction: column; gap: var(--space-2);
+}
+.aval-icon { font-size: 1.5rem; }
+.aval-title { font-size: var(--text-base); font-weight: 700; }
+.aval-desc { font-size: var(--text-sm); color: var(--color-text-muted); }
+
+/* ===== FOOTER ===== */
+.site-footer {
+  border-top: 1px solid var(--color-divider);
+  padding: var(--space-8) var(--space-6);
+  text-align: center; color: var(--color-text-muted);
+  font-size: var(--text-sm);
+}
+
+/* ===== RESPONSIVE ===== */
+@media (max-width: 768px) {
+  .hero { grid-template-columns: 1fr; }
+  .hero-visual { display: none; }
+  .session-header { flex-direction: column; gap: var(--space-3); }
+  .nav-pills { display: none; }
+  .session-body { padding: var(--space-4); }
+  .sessions-index { padding: 0 var(--space-4) var(--space-8); }
+  .sessions-list { padding: 0 var(--space-4); }
+  .section-divider { padding: var(--space-4) var(--space-4) var(--space-3); }
+  .hero { padding: var(--space-8) var(--space-4); }
+  .site-header { padding: var(--space-3) var(--space-4); }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
+}
+
+/* ===== RÚBRIQUES ===== */
+.rubriques-section {
+  max-width: var(--content-default); margin-inline: auto;
+  padding: 0 var(--space-6) var(--space-16);
+  display: flex; flex-direction: column; gap: var(--space-10);
+}
+.rubrica-card {
+  background: var(--color-surface); border: 1px solid var(--color-border);
+  border-radius: var(--radius-xl); overflow: hidden; box-shadow: var(--shadow-sm);
+}
+.rubrica-header {
+  padding: var(--space-6) var(--space-8);
+  border-bottom: 1px solid var(--color-divider);
+  display: flex; align-items: flex-start; gap: var(--space-5); flex-wrap: wrap;
+}
+.rubrica-icon {
+  width: 52px; height: 52px; border-radius: var(--radius-lg); flex-shrink: 0;
+  display: flex; align-items: center; justify-content: center; font-size: 1.5rem;
+  background: var(--color-primary-highlight);
+}
+.rubrica-icon.peer { background: var(--color-accent-highlight); }
+.rubrica-info { flex: 1; }
+.rubrica-label { font-size: var(--text-xs); font-weight: 700; text-transform: uppercase; letter-spacing: 0.1em; color: var(--color-text-muted); margin-bottom: var(--space-1); }
+.rubrica-title { font-size: var(--text-lg); font-weight: 700; }
+.rubrica-desc { font-size: var(--text-sm); color: var(--color-text-muted); margin-top: var(--space-2); max-width: 58ch; }
+/* Llegenda de nivells */
+.levels-legend {
+  display: flex; gap: var(--space-3); flex-wrap: wrap;
+  padding: var(--space-4) var(--space-8);
+  background: var(--color-surface-2);
+  border-bottom: 1px solid var(--color-divider);
+}
+.level-chip {
+  display: flex; align-items: center; gap: var(--space-2);
+  font-size: var(--text-xs); font-weight: 700; padding: var(--space-1) var(--space-3);
+  border-radius: 9999px; border: 1px solid transparent;
+}
+.level-na   { background: #fee2e2; color: #b91c1c; border-color: #fca5a5; }
+.level-as   { background: #fef3c7; color: #92400e; border-color: #fcd34d; }
+.level-an   { background: #dbeafe; color: #1e40af; border-color: #93c5fd; }
+.level-ae   { background: #d1fae5; color: #065f46; border-color: #6ee7b7; }
+[data-theme="dark"] .level-na   { background: #450a0a; color: #fca5a5; border-color: #991b1b; }
+[data-theme="dark"] .level-as   { background: #451a03; color: #fcd34d; border-color: #92400e; }
+[data-theme="dark"] .level-an   { background: #1e3a5f; color: #93c5fd; border-color: #1e40af; }
+[data-theme="dark"] .level-ae   { background: #064e3b; color: #6ee7b7; border-color: #065f46; }
+/* Taula rúbrica */
+.rubrica-table-wrapper { overflow-x: auto; }
+.rubrica-table {
+  width: 100%; border-collapse: collapse;
+  font-size: var(--text-sm);
+}
+.rubrica-table th, .rubrica-table td {
+  padding: var(--space-4) var(--space-5);
+  vertical-align: top;
+  border-bottom: 1px solid var(--color-divider);
+  text-align: left;
+}
+.rubrica-table thead th {
+  background: var(--color-surface-offset);
+  font-weight: 700; font-size: var(--text-xs);
+  text-transform: uppercase; letter-spacing: 0.07em;
+  color: var(--color-text-muted);
+  white-space: nowrap;
+}
+.rubrica-table thead th:first-child { border-radius: 0; min-width: 160px; }
+.rubrica-table tbody tr:last-child td { border-bottom: none; }
+.rubrica-table tbody tr:hover td { background: var(--color-surface-2); }
+.crit-name { font-weight: 700; color: var(--color-text); display: block; margin-bottom: var(--space-1); }
+.crit-pct  { font-size: var(--text-xs); color: var(--color-text-muted); }
+.cell-na { color: #b91c1c; }
+.cell-as { color: #92400e; }
+.cell-an { color: #1e40af; }
+.cell-ae { color: #065f46; }
+[data-theme="dark"] .cell-na { color: #fca5a5; }
+[data-theme="dark"] .cell-as { color: #fcd34d; }
+[data-theme="dark"] .cell-an { color: #93c5fd; }
+[data-theme="dark"] .cell-ae { color: #6ee7b7; }
+.th-na { border-top: 3px solid #ef4444 !important; }
+.th-as { border-top: 3px solid #f59e0b !important; }
+.th-an { border-top: 3px solid #3b82f6 !important; }
+.th-ae { border-top: 3px solid #10b981 !important; }
+/* Puntuació total */
+.rubrica-footer-row {
+  padding: var(--space-5) var(--space-8);
+  background: var(--color-surface-offset);
+  display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: var(--space-4);
+  border-top: 2px solid var(--color-divider);
+}
+.rubrica-footer-row .footer-label { font-size: var(--text-sm); color: var(--color-text-muted); font-weight: 600; }
+.score-chips { display: flex; gap: var(--space-3); flex-wrap: wrap; }
+.score-chip {
+  font-size: var(--text-xs); font-weight: 700; padding: var(--space-2) var(--space-4);
+  border-radius: 9999px; border: 1px solid var(--color-border);
+  background: var(--color-surface); cursor: default;
+}
+/* Instruccions d'ús */
+.rubrica-instructions {
+  padding: var(--space-5) var(--space-8);
+  background: var(--color-primary-highlight);
+  border-top: 1px solid var(--color-divider);
+  font-size: var(--text-sm); color: var(--color-text);
+  display: flex; gap: var(--space-3); align-items: flex-start;
+}
+.rubrica-instructions.peer-ins { background: var(--color-accent-highlight); }
+@media (max-width: 768px) {
+  .rubrica-header { padding: var(--space-4); }
+  .rubrica-table th, .rubrica-table td { padding: var(--space-3) var(--space-3); font-size: var(--text-xs); }
+  .levels-legend { padding: var(--space-3) var(--space-4); }
+  .rubrica-footer-row { padding: var(--space-4); }
+  .rubrica-instructions { padding: var(--space-4); }
+  .rubriques-section { padding: 0 var(--space-4) var(--space-10); }
+}
+
+</style>
+</head>
+<body>
+
+<!-- HEADER -->
+<header class="site-header" role="banner">
+  <a href="#" class="logo" aria-label="Inici">
+    <svg width="36" height="36" viewBox="0 0 36 36" fill="none" aria-hidden="true">
+      <rect width="36" height="36" rx="9" fill="var(--color-primary)"/>
+      <path d="M10 13 L16 18 L10 23" stroke="white" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+      <path d="M18 23 H26" stroke="white" stroke-width="2.5" stroke-linecap="round"/>
+    </svg>
+    <div>
+      <div class="logo-text">Codi Font</div>
+      <div class="logo-sub">L'art de parlar amb les màquines</div>
+    </div>
+  </a>
+  <nav class="nav-pills" aria-label="Sessions">
+    <a href="#sessio1" class="nav-pill">S1 Logo</a>
+    <a href="#sessio2" class="nav-pill">S2 Bucles</a>
+    <a href="#sessio3" class="nav-pill">S3–4 Python 🐢</a>
+    <a href="#sessio5" class="nav-pill">S5–6 Variables</a>
+    <a href="#sessio7" class="nav-pill">S7–8 Condicions</a>
+    <a href="#sessio9" class="nav-pill">S9–10 Repte Final</a>
+    <a href="#rubriques" class="nav-pill">📋 Rúbriques</a>
+  </nav>
+  <div class="header-actions">
+    <span class="badge-eso">3r ESO</span>
+    <button class="theme-toggle" data-theme-toggle aria-label="Canviar tema">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="5"/><path d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42"/></svg>
+    </button>
+  </div>
+</header>
+
+<!-- HERO -->
+<section class="hero">
+  <div>
+    <div class="hero-eyebrow">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="4 17 10 11 4 5"/><line x1="12" y1="19" x2="20" y2="19"/></svg>
+      Situació d'Aprenentatge · Tecnologia i Digitalització
+    </div>
+    <h1 class="hero-title">L'<em>art de parlar</em><br>amb les màquines</h1>
+    <p class="hero-desc">Un recorregut pràctic per Logo, Python Turtle i Python: des dels primers polígons fins al teu projecte final.</p>
+    <div class="hero-meta">
+      <span class="meta-chip">📅 1 trimestre</span>
+      <span class="meta-chip">⏱ 10 sessions</span>
+      <span class="meta-chip">🎯 3r ESO</span>
+      <span class="meta-chip">💻 Logo + Python</span>
+    </div>
+  </div>
+  <div class="hero-visual" aria-hidden="true">
+    <div class="session-counter">
+      <div class="num">10</div>
+      <div class="lbl">Sessions</div>
+    </div>
+  </div>
+</section>
+
+<!-- INDEX CARDS -->
+<div class="sessions-index" aria-label="Índex de sessions">
+  <a href="#sessio1" class="index-card">
+    <span class="sessions-tag">Sessió 1</span>
+    <span class="title">El llenguatge de la tortuga</span>
+    <span class="desc">Polígons bàsics amb Logo: quadrat, triangle, pentàgon.</span>
+    <span class="lang-badge lang-logo">Logo</span>
+  </a>
+  <a href="#sessio2" class="index-card">
+    <span class="sessions-tag">Sessió 2</span>
+    <span class="title">Optimització amb bucles</span>
+    <span class="desc">REPEAT per reduir codi redundant i crear mandales.</span>
+    <span class="lang-badge lang-logo">Logo</span>
+  </a>
+  <a href="#sessio3" class="index-card">
+    <span class="sessions-tag">Sessions 3–4</span>
+    <span class="title">Python Turtle 🐢</span>
+    <span class="desc">De Logo a Python: funcions, colors i mandales digitals.</span>
+    <span class="lang-badge lang-python">Python</span>
+  </a>
+  <a href="#sessio5" class="index-card">
+    <span class="sessions-tag">Sessions 5–6</span>
+    <span class="title">Hola Python! Variables</span>
+    <span class="desc">Variables, input, casting i xatbot d'edat.</span>
+    <span class="lang-badge lang-python">Python</span>
+  </a>
+  <a href="#sessio7" class="index-card">
+    <span class="sessions-tag">Sessions 7–8</span>
+    <span class="title">Estructures de decisió</span>
+    <span class="desc">Joc "L'endeví numèric" amb if/elif/else i while.</span>
+    <span class="lang-badge lang-python">Python</span>
+  </a>
+  <a href="#sessio9" class="index-card">
+    <span class="sessions-tag">Sessions 9–10</span>
+    <span class="title">El Repte Final</span>
+    <span class="desc">Projecte propi + presentació i coavaluació.</span>
+    <span class="lang-badge lang-python">Python</span>
+  </a>
+</div>
+
+<!-- ===== SESSIONS ===== -->
+<div class="sessions-list">
+
+<!-- SESSION 1 -->
+<article id="sessio1" class="session-card">
+  <div class="session-header">
+    <div class="session-num">S1</div>
+    <div class="session-info">
+      <div class="session-label">Sessió 1 · Logo</div>
+      <h2 class="session-title">El llenguatge de la tortuga</h2>
+      <div class="session-objective">🎯 Dibuixar polígons bàsics i entendre la seqüència d'instruccions.</div>
+    </div>
+  </div>
+  <div class="session-body">
+
+    <div class="step">
+      <div class="step-num">1</div>
+      <div class="step-content">
+        <div class="step-title">Entendre el sistema de coordenades</div>
+        <p class="step-desc">La tortuga de Logo es mou per una graella. Cada ordre indica direcció o distància.</p>
+        <div class="commands-grid">
+          <div class="command-item"><code>FD 100</code><span class="cmd-desc">Avança 100 passos (Forward)</span></div>
+          <div class="command-item"><code>BK 100</code><span class="cmd-desc">Retrocedeix 100 passos (Back)</span></div>
+          <div class="command-item"><code>RT 90</code><span class="cmd-desc">Gira 90° a la dreta (Right Turn)</span></div>
+          <div class="command-item"><code>LT 90</code><span class="cmd-desc">Gira 90° a l'esquerra (Left Turn)</span></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="step">
+      <div class="step-num">2</div>
+      <div class="step-content">
+        <div class="step-title">Dibuixar un quadrat</div>
+        <p class="step-desc">Cal repetir 4 vegades: avançar 100 passos i girar 90 graus.</p>
+        <div class="code-block"><span class="c-logo">FD</span> 100 <span class="c-logo">RT</span> 90
+<span class="c-logo">FD</span> 100 <span class="c-logo">RT</span> 90
+<span class="c-logo">FD</span> 100 <span class="c-logo">RT</span> 90
+<span class="c-logo">FD</span> 100 <span class="c-logo">RT</span> 90</div>
+      </div>
+    </div>
+
+    <div class="step">
+      <div class="step-num">3</div>
+      <div class="step-content">
+        <div class="step-title">Dibuixar un triangle equilàter</div>
+        <p class="step-desc">Un triangle té 3 costats. L'angle exterior és 120° (360° ÷ 3 = 120).</p>
+        <div class="code-block"><span class="c-logo">FD</span> 100 <span class="c-logo">RT</span> 120
+<span class="c-logo">FD</span> 100 <span class="c-logo">RT</span> 120
+<span class="c-logo">FD</span> 100 <span class="c-logo">RT</span> 120</div>
+      </div>
+    </div>
+
+    <div class="step">
+      <div class="step-num">4</div>
+      <div class="step-content">
+        <div class="step-title">Depuració (Debugging)</div>
+        <div class="debug-box">
+          <span class="tip-icon">🐛</span>
+          <div>Si la figura no es tanca, revisa:
+            <ul style="margin-top: 6px; padding-left: 16px; display: flex; flex-direction: column; gap: 4px;">
+              <li>Has escrit bé els angles?</li>
+              <li>Has fet el nombre correcte de repeticions?</li>
+              <li>La tortuga ha tornat al punt de sortida?</li>
+            </ul>
+          </div>
+        </div>
+        <div class="tip-box" style="margin-top: 12px;">
+          <span class="tip-icon">💡</span>
+          <span>Repte: Prova de dibuixar un <strong>pentàgon</strong>. Quin angle necessitaràs? (Pista: 360 ÷ 5 = 72)</span>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</article>
+
+<!-- SESSION 2 -->
+<article id="sessio2" class="session-card">
+  <div class="session-header">
+    <div class="session-num">S2</div>
+    <div class="session-info">
+      <div class="session-label">Sessió 2 · Logo</div>
+      <h2 class="session-title">Optimització amb bucles</h2>
+      <div class="session-objective">🎯 Reduir el codi redundant amb l'estructura REPEAT.</div>
+    </div>
+  </div>
+  <div class="session-body">
+
+    <div class="step">
+      <div class="step-num">1</div>
+      <div class="step-content">
+        <div class="step-title">Identificar redundància</div>
+        <p class="step-desc">El quadrat de la sessió anterior repeteix <code style="background:var(--color-surface-offset); padding: 2px 6px; border-radius: 4px; font-family: var(--font-mono); font-size: 0.85em;">FD 100 RT 90</code> quatre vegades. Això és ineficient i allarga el codi innecessàriament.</p>
+      </div>
+    </div>
+
+    <div class="step">
+      <div class="step-num">2</div>
+      <div class="step-content">
+        <div class="step-title">Aplicar l'estructura REPEAT</div>
+        <p class="step-desc">Amb REPEAT compactem el codi en una sola línia:</p>
+        <div class="code-block"><span class="c-kw">REPEAT</span> 4 [<span class="c-logo">FD</span> 100 <span class="c-logo">RT</span> 90]</div>
+      </div>
+    </div>
+
+    <div class="step">
+      <div class="step-num">3</div>
+      <div class="step-content">
+        <div class="step-title">Crear polígons regulars</div>
+        <p class="step-desc">Fórmula general per a qualsevol polígon de <em>n</em> costats:</p>
+        <div class="code-block"><span class="c-kw">REPEAT</span> n [<span class="c-logo">FD</span> longitud <span class="c-logo">RT</span> (360/n)]
+
+<span class="c-cmt">; Exemples:</span>
+<span class="c-kw">REPEAT</span> 5 [<span class="c-logo">FD</span> 100 <span class="c-logo">RT</span> 72]   <span class="c-cmt">; Pentàgon</span>
+<span class="c-kw">REPEAT</span> 6 [<span class="c-logo">FD</span> 100 <span class="c-logo">RT</span> 60]   <span class="c-cmt">; Hexàgon</span>
+<span class="c-kw">REPEAT</span> 8 [<span class="c-logo">FD</span> 100 <span class="c-logo">RT</span> 45]   <span class="c-cmt">; Octàgon</span></div>
+      </div>
+    </div>
+
+    <div class="step">
+      <div class="step-num">4</div>
+      <div class="step-content">
+        <div class="step-title">Dissenyar mandales</div>
+        <p class="step-desc">Combina polígons rotats per crear patrons complexos amb bucles aniuats:</p>
+        <div class="code-block"><span class="c-kw">REPEAT</span> 12 [
+  <span class="c-kw">REPEAT</span> 6 [<span class="c-logo">FD</span> 50 <span class="c-logo">RT</span> 60]
+  <span class="c-logo">RT</span> 30
+]</div>
+        <div class="tip-box" style="margin-top:12px;">
+          <span class="tip-icon">💡</span>
+          <span>Un mandala és un patró geomètric que es repeteix. Prova de canviar els angles i les repeticions per crear dissenys únics.</span>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</article>
+
+<!-- SESSION 3-4 -->
+<article id="sessio3" class="session-card">
+  <div class="session-header">
+    <div class="session-num accent">S3–4</div>
+    <div class="session-info">
+      <div class="session-label">Sessions 3–4 · Python</div>
+      <h2 class="session-title">Python Turtle — De Logo a Python 🐢</h2>
+      <div class="session-objective">🎯 Transitar del llenguatge visual de Logo al codi text de Python amb la llibreria turtle.</div>
+    </div>
+  </div>
+  <div class="session-body">
+
+    <div class="step">
+      <div class="step-num accent">1</div>
+      <div class="step-content">
+        <div class="step-title">Importar turtle</div>
+        <p class="step-desc">Python té la llibreria <code style="background:var(--color-surface-offset); padding: 2px 6px; border-radius: 4px; font-family: var(--font-mono); font-size: 0.85em;">turtle</code> integrada. No cal instal·lar res!</p>
+        <div class="code-block"><span class="c-kw">import</span> turtle
+
+t <span class="c-op">=</span> turtle.<span class="c-fn">Turtle</span>()
+t.<span class="c-fn">shape</span>(<span class="c-str">'turtle'</span>)</div>
+      </div>
+    </div>
+
+    <div class="step">
+      <div class="step-num accent">2</div>
+      <div class="step-content">
+        <div class="step-title">Comandes bàsiques — de Logo a Python</div>
+        <div class="commands-grid">
+          <div class="command-item"><code>t.forward(100)</code><span class="cmd-desc">FD 100 → Avança 100 píxels</span></div>
+          <div class="command-item"><code>t.backward(100)</code><span class="cmd-desc">BK 100 → Retrocedeix</span></div>
+          <div class="command-item"><code>t.right(90)</code><span class="cmd-desc">RT 90 → Gira a la dreta</span></div>
+          <div class="command-item"><code>t.left(90)</code><span class="cmd-desc">LT 90 → Gira a l'esquerra</span></div>
+          <div class="command-item"><code>t.penup()</code><span class="cmd-desc">Puja el llapis (no dibuixa)</span></div>
+          <div class="command-item"><code>t.pendown()</code><span class="cmd-desc">Baixa el llapis (dibuixa)</span></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="step">
+      <div class="step-num accent">3</div>
+      <div class="step-content">
+        <div class="step-title">Dibuixar un quadrat amb Python Turtle</div>
+        <div class="code-block"><span class="c-kw">import</span> turtle
+
+t <span class="c-op">=</span> turtle.<span class="c-fn">Turtle</span>()
+t.<span class="c-fn">forward</span>(<span class="c-num">100</span>); t.<span class="c-fn">right</span>(<span class="c-num">90</span>)
+t.<span class="c-fn">forward</span>(<span class="c-num">100</span>); t.<span class="c-fn">right</span>(<span class="c-num">90</span>)
+t.<span class="c-fn">forward</span>(<span class="c-num">100</span>); t.<span class="c-fn">right</span>(<span class="c-num">90</span>)
+t.<span class="c-fn">forward</span>(<span class="c-num">100</span>); t.<span class="c-fn">right</span>(<span class="c-num">90</span>)
+
+turtle.<span class="c-fn">done</span>()  <span class="c-cmt"># Manté la finestra oberta</span></div>
+      </div>
+    </div>
+
+    <div class="step">
+      <div class="step-num accent">4</div>
+      <div class="step-content">
+        <div class="step-title">Optimitzar amb bucles FOR</div>
+        <p class="step-desc">A Python no fem servir REPEAT, sinó <code style="background:var(--color-surface-offset); padding: 2px 6px; border-radius: 4px; font-family: var(--font-mono); font-size: 0.85em;">for</code> amb <code style="background:var(--color-surface-offset); padding: 2px 6px; border-radius: 4px; font-family: var(--font-mono); font-size: 0.85em;">range()</code>. Reduïm 8 línies a 4:</p>
+        <div class="code-block"><span class="c-kw">import</span> turtle
+
+t <span class="c-op">=</span> turtle.<span class="c-fn">Turtle</span>()
+<span class="c-kw">for</span> _ <span class="c-kw">in</span> <span class="c-fn">range</span>(<span class="c-num">4</span>):
+    t.<span class="c-fn">forward</span>(<span class="c-num">100</span>)
+    t.<span class="c-fn">right</span>(<span class="c-num">90</span>)
+
+turtle.<span class="c-fn">done</span>()</div>
+      </div>
+    </div>
+
+    <div class="step">
+      <div class="step-num accent">5</div>
+      <div class="step-content">
+        <div class="step-title">Polígons regulars amb funcions</div>
+        <p class="step-desc">Creem una funció reutilitzable per dibuixar qualsevol polígon:</p>
+        <div class="code-block"><span class="c-kw">import</span> turtle
+
+<span class="c-kw">def</span> <span class="c-fn">dibuixa_poligon</span>(costats, longitud):
+    t <span class="c-op">=</span> turtle.<span class="c-fn">Turtle</span>()
+    angle <span class="c-op">=</span> <span class="c-num">360</span> <span class="c-op">/</span> costats
+    <span class="c-kw">for</span> _ <span class="c-kw">in</span> <span class="c-fn">range</span>(costats):
+        t.<span class="c-fn">forward</span>(longitud)
+        t.<span class="c-fn">right</span>(angle)
+    turtle.<span class="c-fn">done</span>()
+
+<span class="c-fn">dibuixa_poligon</span>(<span class="c-num">5</span>, <span class="c-num">100</span>)   <span class="c-cmt"># Pentàgon</span>
+<span class="c-fn">dibuixa_poligon</span>(<span class="c-num">6</span>, <span class="c-num">100</span>)   <span class="c-cmt"># Hexàgon</span>
+<span class="c-fn">dibuixa_poligon</span>(<span class="c-num">8</span>, <span class="c-num">80</span>)    <span class="c-cmt"># Octàgon</span></div>
+      </div>
+    </div>
+
+    <div class="step">
+      <div class="step-num accent">6</div>
+      <div class="step-content">
+        <div class="step-title">Colors i emplenament</div>
+        <div class="code-block"><span class="c-kw">import</span> turtle
+
+t <span class="c-op">=</span> turtle.<span class="c-fn">Turtle</span>()
+t.<span class="c-fn">color</span>(<span class="c-str">'blue'</span>)
+t.<span class="c-fn">fillcolor</span>(<span class="c-str">'lightblue'</span>)
+t.<span class="c-fn">begin_fill</span>()
+<span class="c-kw">for</span> _ <span class="c-kw">in</span> <span class="c-fn">range</span>(<span class="c-num">4</span>):
+    t.<span class="c-fn">forward</span>(<span class="c-num">100</span>)
+    t.<span class="c-fn">right</span>(<span class="c-num">90</span>)
+t.<span class="c-fn">end_fill</span>()
+turtle.<span class="c-fn">done</span>()</div>
+      </div>
+    </div>
+
+    <div class="step">
+      <div class="step-num accent">7</div>
+      <div class="step-content">
+        <div class="step-title">Repte: Mandala amb Python Turtle 🌈</div>
+        <div class="code-block"><span class="c-kw">import</span> turtle
+<span class="c-kw">import</span> random
+
+t <span class="c-op">=</span> turtle.<span class="c-fn">Turtle</span>()
+t.<span class="c-fn">speed</span>(<span class="c-num">0</span>)  <span class="c-cmt"># Velocitat màxima</span>
+
+colors <span class="c-op">=</span> [<span class="c-str">'red'</span>, <span class="c-str">'orange'</span>, <span class="c-str">'yellow'</span>, <span class="c-str">'green'</span>, <span class="c-str">'blue'</span>, <span class="c-str">'purple'</span>]
+
+<span class="c-kw">for</span> i <span class="c-kw">in</span> <span class="c-fn">range</span>(<span class="c-num">36</span>):
+    t.<span class="c-fn">color</span>(random.<span class="c-fn">choice</span>(colors))
+    <span class="c-kw">for</span> _ <span class="c-kw">in</span> <span class="c-fn">range</span>(<span class="c-num">6</span>):
+        t.<span class="c-fn">forward</span>(<span class="c-num">50</span>)
+        t.<span class="c-fn">right</span>(<span class="c-num">60</span>)
+    t.<span class="c-fn">right</span>(<span class="c-num">10</span>)
+
+turtle.<span class="c-fn">done</span>()</div>
+        <div class="tip-box" style="margin-top: 12px;">
+          <span class="tip-icon">💡</span>
+          <span><code style="font-family: var(--font-mono);">t.speed(0)</code> fa que la tortuga dibuixi a velocitat màxima. Prova de canviar els valors per crear patrons diferents.</span>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</article>
+
+<!-- SESSION 5-6 -->
+<article id="sessio5" class="session-card">
+  <div class="session-header">
+    <div class="session-num accent">S5–6</div>
+    <div class="session-info">
+      <div class="session-label">Sessions 5–6 · Python</div>
+      <h2 class="session-title">Hola Python! Variables i Interacció</h2>
+      <div class="session-objective">🎯 Introduir la sintaxi de text, variables i interacció amb l'usuari.</div>
+    </div>
+  </div>
+  <div class="session-body">
+
+    <div class="step">
+      <div class="step-num accent">1</div>
+      <div class="step-content">
+        <div class="step-title">El teu primer programa</div>
+        <p class="step-desc">El clàssic "Hola, món!" en Python:</p>
+        <div class="code-block"><span class="c-fn">print</span>(<span class="c-str">"Hola, món!"</span>)</div>
+      </div>
+    </div>
+
+    <div class="step">
+      <div class="step-num accent">2</div>
+      <div class="step-content">
+        <div class="step-title">Variables i input</div>
+        <p class="step-desc">Les variables emmagatzemen dades. <code style="background:var(--color-surface-offset); padding: 2px 6px; border-radius: 4px; font-family: var(--font-mono); font-size: 0.85em;">input()</code> captura el que escriu l'usuari:</p>
+        <div class="code-block">nom <span class="c-op">=</span> <span class="c-fn">input</span>(<span class="c-str">"Com et dius? "</span>)
+edat <span class="c-op">=</span> <span class="c-fn">input</span>(<span class="c-str">"Quants anys tens? "</span>)
+
+<span class="c-fn">print</span>(<span class="c-str">"Hola"</span>, nom, <span class="c-str">"!"</span>)
+<span class="c-fn">print</span>(<span class="c-str">"El proper any tindràs"</span>, edat <span class="c-op">+</span> <span class="c-num">1</span>, <span class="c-str">"anys"</span>)  <span class="c-cmt"># ❌ ERROR!</span></div>
+      </div>
+    </div>
+
+    <div class="step">
+      <div class="step-num accent">3</div>
+      <div class="step-content">
+        <div class="step-title">Conversió de tipus (casting)</div>
+        <p class="step-desc"><code style="background:var(--color-surface-offset); padding: 2px 6px; border-radius: 4px; font-family: var(--font-mono); font-size: 0.85em;">input()</code> sempre retorna text (string). Cal convertir a número amb <code style="background:var(--color-surface-offset); padding: 2px 6px; border-radius: 4px; font-family: var(--font-mono); font-size: 0.85em;">int()</code> o <code style="background:var(--color-surface-offset); padding: 2px 6px; border-radius: 4px; font-family: var(--font-mono); font-size: 0.85em;">float()</code>:</p>
+        <div class="code-block">edat <span class="c-op">=</span> <span class="c-fn">int</span>(<span class="c-fn">input</span>(<span class="c-str">"Quants anys tens? "</span>))
+<span class="c-fn">print</span>(<span class="c-str">"El proper any tindràs"</span>, edat <span class="c-op">+</span> <span class="c-num">1</span>, <span class="c-str">"anys"</span>)  <span class="c-cmt"># ✅ Correcte</span></div>
+      </div>
+    </div>
+
+    <div class="step">
+      <div class="step-num accent">4</div>
+      <div class="step-content">
+        <div class="step-title">Xatbot de càlcul d'edat</div>
+        <p class="step-desc">Programa complet que calcula l'edat a partir de l'any de naixement:</p>
+        <div class="code-block"><span class="c-fn">print</span>(<span class="c-str">"=== XATBOT EDAT ==="</span>)
+nom <span class="c-op">=</span> <span class="c-fn">input</span>(<span class="c-str">"Nom: "</span>)
+any_actual <span class="c-op">=</span> <span class="c-num">2026</span>
+any_naixement <span class="c-op">=</span> <span class="c-fn">int</span>(<span class="c-fn">input</span>(<span class="c-str">"Any de naixement: "</span>))
+
+edat <span class="c-op">=</span> any_actual <span class="c-op">-</span> any_naixement
+
+<span class="c-fn">print</span>(<span class="c-str">f"Hola {nom}! Tens (o faràs) {edat} anys."</span>)</div>
+        <div class="tip-box" style="margin-top: 12px;">
+          <span class="tip-icon">💡</span>
+          <span>Les <strong>f-strings</strong> (<code style="font-family: var(--font-mono);">f"..."</code>) permeten incloure variables directament dins del text. Més fàcil que concatenar amb <code style="font-family: var(--font-mono);">+</code>.</span>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</article>
+
+<!-- SESSION 7-8 -->
+<article id="sessio7" class="session-card">
+  <div class="session-header">
+    <div class="session-num">S7–8</div>
+    <div class="session-info">
+      <div class="session-label">Sessions 7–8 · Python</div>
+      <h2 class="session-title">Estructures de decisió — L'endeví numèric</h2>
+      <div class="session-objective">🎯 Crear el joc de "L'endeví numèric" i dissenyar l'algorisme del projecte final.</div>
+    </div>
+  </div>
+  <div class="session-body">
+
+    <div class="step">
+      <div class="step-num">1</div>
+      <div class="step-content">
+        <div class="step-title">Lògica del joc</div>
+        <p class="step-desc">Abans de programar, entenem el que ha de fer el programa:</p>
+        <ol style="padding-left: var(--space-5); display: flex; flex-direction: column; gap: var(--space-2); font-size: var(--text-sm); color: var(--color-text-muted);">
+          <li>L'ordinador pensa un número aleatori</li>
+          <li>L'usuari fa intents</li>
+          <li>L'ordinador diu "més gran", "més petit" o "encertat"</li>
+        </ol>
+      </div>
+    </div>
+
+    <div class="step">
+      <div class="step-num">2</div>
+      <div class="step-content">
+        <div class="step-title">Diagrama de flux</div>
+        <p class="step-desc">Abans de programar, dissenyem el flux:</p>
+        <div style="background: var(--color-surface-offset); border-radius: var(--radius-md); padding: var(--space-4); font-size: var(--text-sm); font-family: var(--font-mono); color: var(--color-text-muted); border: 1px solid var(--color-border);">
+          Inici → Generar número → Input usuari → Comparar → Decisió → Repetir o Final
+        </div>
+      </div>
+    </div>
+
+    <div class="step">
+      <div class="step-num">3</div>
+      <div class="step-content">
+        <div class="step-title">Codi complet de l'endeví numèric</div>
+        <div class="code-block"><span class="c-kw">import</span> random
+
+numero_secret <span class="c-op">=</span> random.<span class="c-fn">randint</span>(<span class="c-num">1</span>, <span class="c-num">100</span>)
+encertat <span class="c-op">=</span> <span class="c-kw">False</span>
+intents <span class="c-op">=</span> <span class="c-num">0</span>
+
+<span class="c-kw">while not</span> encertat:
+    intent <span class="c-op">=</span> <span class="c-fn">int</span>(<span class="c-fn">input</span>(<span class="c-str">"Adivina el número (1-100): "</span>))
+    intents <span class="c-op">+=</span> <span class="c-num">1</span>
+
+    <span class="c-kw">if</span> intent <span class="c-op">&lt;</span> numero_secret:
+        <span class="c-fn">print</span>(<span class="c-str">"Més gran!"</span>)
+    <span class="c-kw">elif</span> intent <span class="c-op">&gt;</span> numero_secret:
+        <span class="c-fn">print</span>(<span class="c-str">"Més petit!"</span>)
+    <span class="c-kw">else</span>:
+        <span class="c-fn">print</span>(<span class="c-str">f"Has encertat en {intents} intents!"</span>)
+        encertat <span class="c-op">=</span> <span class="c-kw">True</span></div>
+      </div>
+    </div>
+
+    <div class="step">
+      <div class="step-num">4</div>
+      <div class="step-content">
+        <div class="step-title">Disseny del projecte final</div>
+        <p class="step-desc">Escull un dels tres reptes i dibuixa el diagrama de flux:</p>
+        <div class="repte-grid">
+          <div class="repte-card">
+            <div class="repte-letter">A</div>
+            <div class="repte-title">Calculadora IMC</div>
+            <ul>
+              <li>Input: pes (kg) i alçada (m)</li>
+              <li>Procés: IMC = pes / alçada²</li>
+              <li>Output: categoria de salut</li>
+            </ul>
+          </div>
+          <div class="repte-card">
+            <div class="repte-letter">B</div>
+            <div class="repte-title">Conversor</div>
+            <ul>
+              <li>Moneda (€ ↔ $)</li>
+              <li>Temperatura (C ↔ F)</li>
+              <li>Unitats diverses</li>
+            </ul>
+          </div>
+          <div class="repte-card">
+            <div class="repte-letter">C</div>
+            <div class="repte-title">Quiz</div>
+            <ul>
+              <li>Preguntes amb opcions múltiples</li>
+              <li>Sistema de puntuació</li>
+              <li>Resultat final</li>
+            </ul>
+          </div>
+        </div>
+        <div class="tip-box" style="margin-top: 16px;">
+          <span class="tip-icon">💡</span>
+          <span>Abans de programar, escriu l'algorisme en <strong>pseudocodi</strong> (llenguatge humà). Això t'ajudarà a no perdre't.</span>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</article>
+
+<!-- SESSION 9-10 -->
+<article id="sessio9" class="session-card">
+  <div class="session-header">
+    <div class="session-num accent">S9–10</div>
+    <div class="session-info">
+      <div class="session-label">Sessions 9–10 · Python</div>
+      <h2 class="session-title">El Repte Final 🏆</h2>
+      <div class="session-objective">🎯 Programar el projecte triat i presentar-lo amb coavaluació.</div>
+    </div>
+  </div>
+  <div class="session-body">
+
+    <div class="step">
+      <div class="step-num accent">1</div>
+      <div class="step-content">
+        <div class="step-title">Estructura base de qualsevol projecte</div>
+        <div class="code-block"><span class="c-cmt"># 1. Missatge de benvinguda</span>
+<span class="c-cmt"># 2. Sol·licitar dades (input)</span>
+<span class="c-cmt"># 3. Processar (càlculs / condicions)</span>
+<span class="c-cmt"># 4. Mostrar resultats (print)</span></div>
+      </div>
+    </div>
+
+    <div class="step">
+      <div class="step-num accent">2</div>
+      <div class="step-content">
+        <div class="step-title">Exemple complet — Calculadora IMC</div>
+        <div class="code-block"><span class="c-fn">print</span>(<span class="c-str">"=== CALCULADORA DE SALUT ==="</span>)
+
+pes <span class="c-op">=</span> <span class="c-fn">float</span>(<span class="c-fn">input</span>(<span class="c-str">"Pes en kg: "</span>))
+alcada <span class="c-op">=</span> <span class="c-fn">float</span>(<span class="c-fn">input</span>(<span class="c-str">"Alçada en metres: "</span>))
+
+imc <span class="c-op">=</span> pes <span class="c-op">/</span> (alcada <span class="c-op">**</span> <span class="c-num">2</span>)
+
+<span class="c-fn">print</span>(<span class="c-str">f"El teu IMC és: {imc:.2f}"</span>)
+
+<span class="c-kw">if</span> imc <span class="c-op">&lt;</span> <span class="c-num">18.5</span>:
+    <span class="c-fn">print</span>(<span class="c-str">"Categoria: Baix pes"</span>)
+<span class="c-kw">elif</span> imc <span class="c-op">&lt;</span> <span class="c-num">25</span>:
+    <span class="c-fn">print</span>(<span class="c-str">"Categoria: Pes normal"</span>)
+<span class="c-kw">elif</span> imc <span class="c-op">&lt;</span> <span class="c-num">30</span>:
+    <span class="c-fn">print</span>(<span class="c-str">"Categoria: Sobrepès"</span>)
+<span class="c-kw">else</span>:
+    <span class="c-fn">print</span>(<span class="c-str">"Categoria: Obesitat"</span>)</div>
+      </div>
+    </div>
+
+    <div class="step">
+      <div class="step-num accent">3</div>
+      <div class="step-content">
+        <div class="step-title">Exemple — Conversor de temperatura</div>
+        <div class="code-block"><span class="c-fn">print</span>(<span class="c-str">"=== CONVERSOR DE TEMPERATURA ==="</span>)
+temp <span class="c-op">=</span> <span class="c-fn">float</span>(<span class="c-fn">input</span>(<span class="c-str">"Temperatura: "</span>))
+unitat <span class="c-op">=</span> <span class="c-fn">input</span>(<span class="c-str">"Unitat original (C/F/K): "</span>).<span class="c-fn">upper</span>()
+
+<span class="c-kw">if</span> unitat <span class="c-op">==</span> <span class="c-str">"C"</span>:
+    <span class="c-fn">print</span>(<span class="c-str">f"{temp}°C = {temp * 9/5 + 32:.1f}°F"</span>)
+    <span class="c-fn">print</span>(<span class="c-str">f"{temp}°C = {temp + 273.15:.1f}K"</span>)
+<span class="c-kw">elif</span> unitat <span class="c-op">==</span> <span class="c-str">"F"</span>:
+    <span class="c-fn">print</span>(<span class="c-str">f"{temp}°F = {(temp - 32) * 5/9:.1f}°C"</span>)
+<span class="c-kw">elif</span> unitat <span class="c-op">==</span> <span class="c-str">"K"</span>:
+    <span class="c-fn">print</span>(<span class="c-str">f"{temp}K = {temp - 273.15:.1f}°C"</span>)
+<span class="c-kw">else</span>:
+    <span class="c-fn">print</span>(<span class="c-str">"Unitat no vàlida"</span>)</div>
+      </div>
+    </div>
+
+    <div class="step">
+      <div class="step-num accent">4</div>
+      <div class="step-content">
+        <div class="step-title">Coavaluació i presentació</div>
+        <p class="step-desc">Omple la rúbrica valorant aquests aspectes:</p>
+        <div class="aval-grid">
+          <div class="aval-card">
+            <div class="aval-icon">⚙️</div>
+            <div class="aval-title">Funcionalitat</div>
+            <div class="aval-desc">El programa fa el que ha de fer?</div>
+          </div>
+          <div class="aval-card">
+            <div class="aval-icon">🔤</div>
+            <div class="aval-title">Sintaxi</div>
+            <div class="aval-desc">El codi és ben escrit i sense errors?</div>
+          </div>
+          <div class="aval-card">
+            <div class="aval-icon">🧠</div>
+            <div class="aval-title">Algorísmica</div>
+            <div class="aval-desc">S'han usat estructures de control correctament?</div>
+          </div>
+          <div class="aval-card">
+            <div class="aval-icon">🎤</div>
+            <div class="aval-title">Presentació</div>
+            <div class="aval-desc">S'explica clar el funcionament?</div>
+          </div>
+        </div>
+        <div class="tip-box" style="margin-top: 16px;">
+          <span class="tip-icon">💡</span>
+          <span>Practica la presentació abans d'exposar. Explica quin <strong>problema resol</strong> el teu programa i mostra com funciona amb <strong>dades reals</strong>.</span>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</article>
+
+<!-- AVALUACIÓ SECTION -->
+<div class="section-divider">
+  <h2>📋 Instruments d'Avaluació</h2>
+  <p>Eines per fer el seguiment i la reflexió de l'aprenentatge al llarg de la situació.</p>
+</div>
+
+<div style="max-width: var(--content-default); margin-inline: auto; padding: 0 var(--space-6) var(--space-12);">
+  <div class="aval-grid">
+    <div class="aval-card">
+      <div class="aval-icon">📊</div>
+      <div class="aval-title">Rúbrica del Repte Final</div>
+      <div class="aval-desc">Avalua algorísmica, sintaxi Python i funcionalitat del programa.</div>
+    </div>
+    <div class="aval-card">
+      <div class="aval-icon">✅</div>
+      <div class="aval-title">Llista de control (checklist)</div>
+      <div class="aval-desc">Seguiment dels reptes diaris de Logo i Python Turtle.</div>
+    </div>
+    <div class="aval-card">
+      <div class="aval-icon">🐛</div>
+      <div class="aval-title">Diari de depuració</div>
+      <div class="aval-desc">Reflexió sobre com s'ha resolt un error (bug) específic.</div>
+    </div>
+  </div>
+  <div class="tip-box" style="margin-top: var(--space-6);">
+    <span class="tip-icon">📝</span>
+    <div><strong>Exemple de diari de depuració:</strong><br>
+    "Error: La tortuga no dibuixava el quadrat tancat. Causa: Havia posat <code style="font-family: var(--font-mono);">t.right(100)</code> en comptes de <code style="font-family: var(--font-mono);">t.right(90)</code>. Solució: He corregit l'angle i ara calculo 360/n per a qualsevol polígon."
+    </div>
+  </div>
+</div>
+
+</div><!-- /sessions-list -->
+
+<!-- FOOTER -->
+
+<!-- ===== SECCIÓ RÚBRIQUES ===== -->
+<div class="section-divider" id="rubriques">
+  <h2>📋 Rúbriques d'Avaluació</h2>
+  <p>Instruments per avaluar el repte final i la coavaluació entre companys. Nivells: <strong>NA</strong> · <strong>AS</strong> · <strong>AN</strong> · <strong>AE</strong></p>
+</div>
+
+<div class="rubriques-section">
+
+  <!-- RÚBRICA 1: REPTE FINAL -->
+  <div class="rubrica-card" id="rubrica-repte">
+    <div class="rubrica-header">
+      <div class="rubrica-icon">🏆</div>
+      <div class="rubrica-info">
+        <div class="rubrica-label">Rúbrica 1 · Autoavaluació i avaluació docent</div>
+        <h3 class="rubrica-title">Repte Final — Projecte de programació Python</h3>
+        <p class="rubrica-desc">Avalua algorísmica, sintaxi, funcionalitat i presentació del programa creat a les sessions 9–10.</p>
+      </div>
+    </div>
+
+    <div class="levels-legend">
+      <span class="level-chip level-na">NA — No Assoliment</span>
+      <span class="level-chip level-as">AS — Assoliment Satisfactori</span>
+      <span class="level-chip level-an">AN — Assoliment Notable</span>
+      <span class="level-chip level-ae">AE — Assoliment Excel·lent</span>
+    </div>
+
+    <div class="rubrica-table-wrapper">
+      <table class="rubrica-table" aria-label="Rúbrica del Repte Final">
+        <thead>
+          <tr>
+            <th>Criteri</th>
+            <th class="th-na">NA</th>
+            <th class="th-as">AS</th>
+            <th class="th-an">AN</th>
+            <th class="th-ae">AE</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><span class="crit-name">⚙️ Funcionalitat</span><span class="crit-pct">El programa fa el que ha de fer?</span></td>
+            <td class="cell-na">El programa no s'executa o té errors greus que impedeixen el seu funcionament.</td>
+            <td class="cell-as">El programa s'executa però amb algunes funcions que no funcionen correctament o casos no contemplats.</td>
+            <td class="cell-an">El programa funciona correctament en la majoria de casos i gestiona les entrades habituals.</td>
+            <td class="cell-ae">El programa funciona perfectament, gestiona errors d'entrada (valors incorrectes) i ofereix missatges clars a l'usuari.</td>
+          </tr>
+          <tr>
+            <td><span class="crit-name">🔤 Sintaxi i estructura</span><span class="crit-pct">El codi segueix les normes de Python?</span></td>
+            <td class="cell-na">El codi té nombrosos errors de sintaxi, sangria incorrecta o no segueix cap convenció de Python.</td>
+            <td class="cell-as">El codi funciona però presenta errors de sintaxi menors, sangria inconsistent o noms de variables poc descriptius.</td>
+            <td class="cell-an">El codi té sintaxi correcta, sangria coherent i noms de variables llegibles. Pocs errors menors.</td>
+            <td class="cell-ae">El codi és net, ben estructurat, amb noms de variables descriptius, comentaris explicatius i segueix les convencions de Python (PEP 8).</td>
+          </tr>
+          <tr>
+            <td><span class="crit-name">🧠 Algorísmica</span><span class="crit-pct">S'usen estructures de control?</span></td>
+            <td class="cell-na">No s'utilitzen estructures de control (if/elif/else, while/for) o s'usen de manera incorrecta.</td>
+            <td class="cell-as">S'utilitza alguna estructura de control però de manera limitada o amb lògica parcial.</td>
+            <td class="cell-an">S'utilitzen correctament if/elif/else i bucles. La lògica del programa és coherent amb el diagrama de flux.</td>
+            <td class="cell-ae">S'utilitzen amb domini totes les estructures vistes. La lògica és eficient, clara i s'evita codi redundant (ús de funcions o bucles ben aplicats).</td>
+          </tr>
+          <tr>
+            <td><span class="crit-name">📥 Entrada i sortida</span><span class="crit-pct">input(), print() i f-strings</span></td>
+            <td class="cell-na">No es demanen dades a l'usuari o la sortida no és comprensible.</td>
+            <td class="cell-as">Es demanen dades amb input() però falta conversió de tipus (casting) o la sortida és poc clara.</td>
+            <td class="cell-an">S'usa correctament input() amb int()/float(), i la sortida amb print() és clara i informativa.</td>
+            <td class="cell-ae">Ús excel·lent d'f-strings per a missatges personalitzats, format de dades (:.2f) i sortida ben presentada i amigable.</td>
+          </tr>
+          <tr>
+            <td><span class="crit-name">🎤 Presentació oral</span><span class="crit-pct">S'explica el funcionament?</span></td>
+            <td class="cell-na">No es presenta el projecte o l'explicació és incomprensible. No es demostra el funcionament.</td>
+            <td class="cell-as">Es presenta el projecte breument però amb poc detall sobre com funciona o quin problema resol.</td>
+            <td class="cell-an">S'explica quin problema resol el programa i es demostra amb exemples reals. L'exposició és entenedora.</td>
+            <td class="cell-ae">Presentació clara i segura, amb demostració amb dades reals, explicació de les decisions de disseny i resposta a preguntes dels companys.</td>
+          </tr>
+          <tr>
+            <td><span class="crit-name">🐛 Depuració</span><span class="crit-pct">S'han resolt errors?</span></td>
+            <td class="cell-na">No hi ha evidència d'haver detectat ni resolt cap error durant el desenvolupament.</td>
+            <td class="cell-as">S'ha detectat algun error però amb ajuda externa i sense explicar la causa.</td>
+            <td class="cell-an">L'alumne/a ha identificat i resolt errors de manera autònoma i pot explicar la causa del problema.</td>
+            <td class="cell-ae">L'alumne/a ha documentat els errors al diari de depuració, explica la causa i la solució adoptada i aplica el raonament a nous casos.</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="rubrica-footer-row">
+      <span class="footer-label">📊 Qualificació global del Repte Final:</span>
+      <div class="score-chips">
+        <span class="score-chip level-na">NA</span>
+        <span class="score-chip level-as">AS</span>
+        <span class="score-chip level-an">AN</span>
+        <span class="score-chip level-ae">AE</span>
+      </div>
+    </div>
+
+    <div class="rubrica-instructions">
+      <span style="font-size:1.2rem;flex-shrink:0">💡</span>
+      <span>El docent emplena aquesta rúbrica després de la presentació oral. L'alumne/a pot fer també una <strong>autoavaluació</strong> prèvia per reflexionar sobre el seu aprenentatge i comparar-la amb la del docent.</span>
+    </div>
+  </div>
+
+
+  <!-- RÚBRICA 2: COAVALUACIÓ -->
+  <div class="rubrica-card" id="rubrica-coavaluacio">
+    <div class="rubrica-header">
+      <div class="rubrica-icon peer">🤝</div>
+      <div class="rubrica-info">
+        <div class="rubrica-label">Rúbrica 2 · Coavaluació entre companys</div>
+        <h3 class="rubrica-title">Avaluació de la presentació d'un company/a</h3>
+        <p class="rubrica-desc">Eina per valorar de forma constructiva la presentació i el projecte d'un altre membre de la classe durant les sessions 9–10.</p>
+      </div>
+    </div>
+
+    <div class="levels-legend">
+      <span class="level-chip level-na">NA — No Assoliment</span>
+      <span class="level-chip level-as">AS — Assoliment Satisfactori</span>
+      <span class="level-chip level-an">AN — Assoliment Notable</span>
+      <span class="level-chip level-ae">AE — Assoliment Excel·lent</span>
+    </div>
+
+    <div class="rubrica-table-wrapper">
+      <table class="rubrica-table" aria-label="Rúbrica de Coavaluació">
+        <thead>
+          <tr>
+            <th>Criteri</th>
+            <th class="th-na">NA</th>
+            <th class="th-as">AS</th>
+            <th class="th-an">AN</th>
+            <th class="th-ae">AE</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><span class="crit-name">🎯 Claredat de l'explicació</span><span class="crit-pct">S'entén el que fa el programa?</span></td>
+            <td class="cell-na">L'explicació és confusa o molt incompleta. No s'entén quin problema resol el programa.</td>
+            <td class="cell-as">S'entén parcialment el que fa el programa, però l'explicació té salts o manquen detalls importants.</td>
+            <td class="cell-an">L'explicació és clara i ordenada. S'entén el propòsit del programa i com funciona en general.</td>
+            <td class="cell-ae">L'explicació és excel·lent, amb estructura clara (problema → solució → demostració), fàcil de seguir i sense ambigüitats.</td>
+          </tr>
+          <tr>
+            <td><span class="crit-name">💻 Demostració del programa</span><span class="crit-pct">Es mostra funcionant amb dades reals?</span></td>
+            <td class="cell-na">No es demostra el programa o el programa falla durant la presentació sense explicació.</td>
+            <td class="cell-as">Es mostra el programa però amb dades limitades o sense explicar els resultats que apareixen.</td>
+            <td class="cell-an">Es demostra el programa amb exemples concrets i s'expliquen els resultats obtinguts.</td>
+            <td class="cell-ae">La demostració és completa, amb diverses dades d'entrada, s'expliquen els resultats i es mostren casos límit o d'error.</td>
+          </tr>
+          <tr>
+            <td><span class="crit-name">🔍 Comprensió del codi</span><span class="crit-pct">El/la company/a entén el que ha fet?</span></td>
+            <td class="cell-na">No pot explicar cap part del codi ni respondre preguntes bàsiques sobre el seu funcionament.</td>
+            <td class="cell-as">Explica algunes parts del codi però mostra dubtes sobre les estructures usades o la lògica del programa.</td>
+            <td class="cell-an">Explica correctament les estructures de control usades (if, while, for) i la lògica general del programa.</td>
+            <td class="cell-ae">Demostra domini complet del codi: explica cada part, justifica les decisions preses i pot proposar millores o alternatives.</td>
+          </tr>
+          <tr>
+            <td><span class="crit-name">🗣️ Expressió oral</span><span class="crit-pct">La comunicació és adequada?</span></td>
+            <td class="cell-na">La presentació és molt breu, llegida completament del paper/pantalla o sense mirar l'audiència.</td>
+            <td class="cell-as">La presentació és entenedora però amb veu baixa, ritme molt ràpid o depenent massa dels apunts.</td>
+            <td class="cell-an">Parla amb claredat, manté contacte visual amb l'audiència i s'expressa amb vocabulari tècnic adequat.</td>
+            <td class="cell-ae">Presentació segura i natural, amb to adequat, vocabulari precís, contacte visual constant i capacitat de adaptar l'explicació si hi ha dubtes.</td>
+          </tr>
+          <tr>
+            <td><span class="crit-name">🌟 Originalitat i esforç</span><span class="crit-pct">El projecte aporta alguna cosa pròpia?</span></td>
+            <td class="cell-na">El projecte és molt bàsic, idèntic als exemples de classe o sense cap element propi.</td>
+            <td class="cell-as">El projecte segueix l'estructura dels exemples de classe amb petites modificacions.</td>
+            <td class="cell-an">El projecte mostra esforç i inclou algun element original (missatges personalitzats, opcions extra, validació d'errors...).</td>
+            <td class="cell-ae">El projecte és clarament personal, creatiu i va més enllà dels exemples de classe. S'aprecia dedicació i ganes d'aprendre.</td>
+          </tr>
+          <tr>
+            <td><span class="crit-name">💬 Feedback constructiu</span><span class="crit-pct">L'avaluador/a fa comentaris útils?</span></td>
+            <td class="cell-na">No s'ofereix cap comentari de millora o el feedback és negatiu i no constructiu.</td>
+            <td class="cell-as">Es fa algun comentari general però sense concretar aspectes específics a millorar.</td>
+            <td class="cell-an">S'identifica almenys un punt fort i un punt de millora concret i respectuós.</td>
+            <td class="cell-ae">El feedback és detallat, respectuós i útil: identifica punts forts, proposa millores concretes i raona les valoracions donades.</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="rubrica-footer-row">
+      <span class="footer-label">📊 Valoració global del company/a:</span>
+      <div class="score-chips">
+        <span class="score-chip level-na">NA</span>
+        <span class="score-chip level-as">AS</span>
+        <span class="score-chip level-an">AN</span>
+        <span class="score-chip level-ae">AE</span>
+      </div>
+    </div>
+
+    <div class="rubrica-instructions peer-ins">
+      <span style="font-size:1.2rem;flex-shrink:0">🤝</span>
+      <span>Recorda que la coavaluació és una eina d'aprenentatge, no de competició. Valora amb <strong>honestedad i respecte</strong>. El teu feedback ajuda el company/a a millorar. Pots afegir un comentari escrit al final de la rúbrica.</span>
+    </div>
+  </div>
+
+</div>
+
+<footer class="site-footer">
+  <p>Situació d'Aprenentatge · <strong>Codi Font</strong> · 3r ESO Tecnologia i Digitalització · 10 sessions</p>
+</footer>
+
+<script>
+(function(){
+  const t = document.querySelector('[data-theme-toggle]');
+  const r = document.documentElement;
+  let d = matchMedia('(prefers-color-scheme:dark)').matches ? 'dark' : 'light';
+  r.setAttribute('data-theme', d);
+  if(t) t.addEventListener('click', () => {
+    d = d === 'dark' ? 'light' : 'dark';
+    r.setAttribute('data-theme', d);
+    t.innerHTML = d === 'dark'
+      ? '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="5"/><path d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42"/></svg>'
+      : '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>';
+  });
+})();
+</script>
+
+</body>
+</html>
